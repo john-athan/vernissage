@@ -1,5 +1,5 @@
 # ────────────────────────────────────────────────────────────────────────────
-# F-Droid metadata for Vernissage (DRAFT, not yet submitted)
+# F-Droid metadata for Vernissage (v1.0 tagged, not yet submitted)
 #
 # This file belongs in the fdroiddata repository, not in this app repo. The
 # copy here is a draft for the day the repo goes public. Before submitting:
@@ -45,8 +45,8 @@ Binaries: https://github.com/john-athan/vernissage/releases/download/v%v/verniss
 
 Builds:
   - versionName: '1.0'
-    versionCode: 1
-    commit: PLACEHOLDER_TAGGED_COMMIT_OF_V1_0
+    versionCode: 2
+    commit: 873848f0abec6dbd3470eac634fd2bce16c3a83d
     subdir: app
     gradle:
       - yes
@@ -57,4 +57,4 @@ AllowedAPKSigningKeys: 3f791526a3ad5afbb78c36a43be52c6a978fd10ea6dc90a4ffe9bbc2f
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 CurrentVersion: '1.0'
-CurrentVersionCode: 1
+CurrentVersionCode: 2

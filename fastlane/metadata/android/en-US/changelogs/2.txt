@@ -1,0 +1,1 @@
+First release. Two players draw the same task on one phone or on two phones, and Gemma 4 on the device judges. Tasks from the day's news, in English and German.
