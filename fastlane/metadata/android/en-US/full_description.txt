@@ -1,0 +1,20 @@
+Two people draw the same task, and an art critic who lives on the phone judges the pictures: Gemma 4 E2B, an open-weights language model that can see, running on the phone's GPU through LiteRT-LM. No drawing ever leaves the device.
+
+<b>How a round goes</b>
+
+• The tasks come from the day's news: the critic turns a headline into an absurd, harmless scene (a caricature, never a tragedy). Headlines about war, death, violence, crime or illness are dropped before the model sees them. Without a network an archive of 78 tasks takes over.
+• Each player draws in turn on a sheet that fills the screen, against the clock, with two-finger zoom and pan.
+• <b>Recognition, up to 3 points:</b> the critic gets the drawing with a list of the real task, three decoys and "none of these", and picks twice with the list reshuffled.
+• <b>The prize, 2 points:</b> he hangs both pictures side by side and grades them twice with the sides swapped, so his taste for the right-hand picture cancels out.
+• Writing words instead of drawing scores nothing.
+• Alone, the critic recognises and reviews each of your pictures.
+• Two phones on the same Wi-Fi: one hosts and runs the critic, the other joins; you draw at the same time.
+
+<b>What you should know</b>
+
+• The first start downloads the critic once: 2.3 GB from Hugging Face, checked against a pinned SHA-256. Wi-Fi recommended.
+• Needs Android 13 or later and a phone with a GPU that supports OpenCL.
+• English and German. The tasks, the critic's prompts and his verdicts follow the app language: headlines come from BBC News (English) or tagesschau.de (German).
+• Network is used for the model download, the daily headlines and the two-phone game on your own network. No account, no ads, no analytics.
+
+Free software, GPL-3.0-or-later. The critic is Gemma 4 under the Apache License 2.0; the typeface is Alegreya under the SIL Open Font License.

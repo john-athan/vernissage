@@ -1,0 +1,60 @@
+# ────────────────────────────────────────────────────────────────────────────
+# F-Droid metadata for Vernissage (DRAFT, not yet submitted)
+#
+# This file belongs in the fdroiddata repository, not in this app repo. The
+# copy here is a draft for the day the repo goes public. Before submitting:
+#   - tag v1.0 through `oss release vernissage` and put that commit in `commit`
+#     (it must be the tagged commit, not a branch head)
+#   - the upstream_signing var in oss-kit's fleet.json must be true and the
+#     VERNISSAGE_* secrets must exist, since this metadata names Binaries and
+#     AllowedAPKSigningKeys (the same shape as Nonius)
+#   - after the merge request exists, replace this draft by the merged file
+#
+# Because AutoUpdateMode is Version, the F-Droid bot appends a build entry and
+# bumps CurrentVersion on its own for every later tag.
+# ────────────────────────────────────────────────────────────────────────────
+
+Categories:
+  - Games
+License: GPL-3.0-or-later
+AuthorName: Jonathan Kaleve
+AuthorWebSite: https://kaleve.dev
+SourceCode: https://github.com/john-athan/vernissage
+IssueTracker: https://github.com/john-athan/vernissage/issues
+Changelog: https://github.com/john-athan/vernissage/releases
+
+AutoName: Vernissage
+
+# NonFreeNet: the app's two content sources are proprietary news services it
+# promotes by name and reads on every start with a network: BBC News (English)
+# and tagesschau.de (German). Both are optional, the game falls back to its
+# archive, but the feature is advertised, so the honest tag is set. The model
+# download from Hugging Face is only a file host for an Apache-2.0 file.
+# Not NonFreeAssets: Gemma 4 E2B is Apache-2.0 (model card) and is not in the
+# APK; Alegreya is OFL. Not NonFreeDep: com.google.android.play and
+# com.google.android.gms are excluded from the build, the release dex has no
+# reference to them. Not UpstreamNonFree: everything built is GPL/Apache/OFL.
+AntiFeatures:
+  NonFreeNet:
+    en-US: Reads headlines from BBC News (English) and tagesschau.de (German) to make drawing tasks, and downloads its 2.3 GB model from Hugging Face on first start. Both are optional for play once the model is there; without a network the tasks come from a built-in archive.
+    de-DE: Liest Schlagzeilen von BBC News (Englisch) und tagesschau.de (Deutsch), um Zeichenaufgaben zu bilden, und lädt beim ersten Start sein 2,3 GB großes Modell von Hugging Face. Beides ist nach dem Laden des Modells fürs Spielen nicht nötig; ohne Netz kommen die Aufgaben aus einem eingebauten Archiv.
+
+RepoType: git
+Repo: https://github.com/john-athan/vernissage
+Binaries: https://github.com/john-athan/vernissage/releases/download/v%v/vernissage-%v.apk
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 1
+    commit: PLACEHOLDER_TAGGED_COMMIT_OF_V1_0
+    subdir: app
+    gradle:
+      - yes
+
+# SHA-256 of the release certificate in ~/.config/vernissage-android/vernissage.jks
+AllowedAPKSigningKeys: 3f791526a3ad5afbb78c36a43be52c6a978fd10ea6dc90a4ffe9bbc2fa9d9de1
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 1

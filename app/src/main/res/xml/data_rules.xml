@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The gallery and settings may move to the next phone; the 2 GB model may not, it is downloaded again. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

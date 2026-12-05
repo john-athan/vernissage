@@ -1,0 +1,20 @@
+Zwei zeichnen dieselbe Aufgabe, und ein Kunstkritiker, der auf dem Telefon wohnt, urteilt über die Bilder: Gemma 4 E2B, ein offenes Sprachmodell, das Bilder sehen kann, läuft über LiteRT-LM auf der GPU des Telefons. Keine Zeichnung verlässt das Gerät.
+
+<b>So läuft eine Runde</b>
+
+• Die Aufgaben kommen aus den Nachrichten des Tages: Der Kritiker macht aus einer Schlagzeile eine absurde, harmlose Szene (eine Karikatur, nie eine Tragödie). Meldungen über Krieg, Tod, Gewalt, Verbrechen oder Krankheit werden aussortiert, bevor das Modell sie sieht. Ohne Netz übernimmt ein Archiv mit 78 Aufgaben.
+• Jeder zeichnet nacheinander auf einem Blatt, das den Bildschirm füllt, auf Zeit, mit Zoom und Verschieben per zwei Finger.
+• <b>Erkennen, bis zu 3 Punkte:</b> Der Kritiker bekommt die Zeichnung mit einer Liste aus der echten Aufgabe, drei anderen und „Keine davon“ und wählt zweimal, die Liste jedes Mal neu gemischt.
+• <b>Der Preis, 2 Punkte:</b> Er hängt beide Bilder nebeneinander und benotet sie zweimal mit vertauschten Seiten, damit seine Vorliebe für das rechte Bild sich aufhebt.
+• Wörter statt Zeichnung zählen nichts.
+• Allein erkennt und kommentiert der Kritiker jedes deiner Bilder.
+• Zwei Telefone im selben WLAN: Eins richtet aus und führt den Kritiker, das andere tritt bei; ihr zeichnet gleichzeitig.
+
+<b>Gut zu wissen</b>
+
+• Beim ersten Start wird der Kritiker einmal geladen: 2,3 GB von Hugging Face, geprüft gegen eine feste SHA-256-Summe. WLAN empfohlen.
+• Braucht Android 13 oder neuer und ein Telefon mit GPU, die OpenCL kann.
+• Deutsch und Englisch. Aufgaben, Anweisungen an den Kritiker und seine Urteile folgen der App-Sprache: Die Schlagzeilen kommen von tagesschau.de (Deutsch) oder BBC News (Englisch).
+• Das Netz wird für den Modell-Download, die täglichen Schlagzeilen und das Zwei-Telefone-Spiel im eigenen Netz gebraucht. Kein Konto, keine Werbung, keine Statistik.
+
+Freie Software, GPL-3.0-or-later. Der Kritiker ist Gemma 4 unter der Apache-Lizenz 2.0; die Schrift ist Alegreya unter der SIL Open Font License.
