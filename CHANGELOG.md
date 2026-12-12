@@ -6,6 +6,14 @@ that F-Droid shows live in `fastlane/metadata/android/*/changelogs/`.
 
 ## [Unreleased]
 
+## [1.1] - 2026-12-12
+
+### Changed
+- News: check the feed's HTTP status and always disconnect, so an error page is not parsed as headlines and the socket is freed
+- F-Droid metadata: categories Draw and Party Game, as the schema now requires
+- F-Droid metadata: submitted as fdroiddata MR 60754
+- F-Droid metadata: v1.0 tagged commit and versionCode 2; store changelog for versionCode 2
+
 ## [1.0] - Unreleased
 
 ### Added
