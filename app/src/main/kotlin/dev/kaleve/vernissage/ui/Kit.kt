@@ -122,9 +122,8 @@ fun Picture(b: Bitmap?, side: Dp, modifier: Modifier = Modifier) {
  * (up to 4x) and pan, and drop the stroke they interrupted.
  */
 @Composable
-fun Pad(strokes: SnapshotStateList<Stroke>, ink: Int, width: Float, modifier: Modifier = Modifier) {
+fun Pad(strokes: SnapshotStateList<Stroke>, live: ArrayList<Float>, ink: Int, width: Float, modifier: Modifier = Modifier) {
     var tick by remember { mutableIntStateOf(0) }
-    val live = remember { ArrayList<Float>() }
     var drawing by remember { androidx.compose.runtime.mutableStateOf(false) }
     var scale by remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
     var pan by remember { androidx.compose.runtime.mutableStateOf(Offset.Zero) }

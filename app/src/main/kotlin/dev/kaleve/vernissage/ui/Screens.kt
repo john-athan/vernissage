@@ -178,7 +178,7 @@ private fun Zoom(b: android.graphics.Bitmap, close: () -> Unit) {
 @Composable
 private fun Title(s: AppState) {
     val pal = LocalPal.current
-    fun go(p: Page) { s.page = if (s.mind == Mind.MISSING && p !is Page.Gallery && p !is Page.Rules && p !is Page.Pair) Page.Fetch else p }
+    fun go(p: Page) { s.page = if (s.mind == Mind.MISSING && p !is Page.Gallery && p !is Page.Rules && p !is Page.Licences && p !is Page.Pair) Page.Fetch else p }
     Screen {
         Spacer(Modifier.height(28.dp))
         T("Vernissage", 54.sp, weight = 800, lines = 1.1f)
@@ -432,7 +432,9 @@ private fun Draw(g: Game, p: Int, done: (List<Stroke>, Float) -> Unit) {
     var left by remember { mutableIntStateOf(g.seconds) }
     var over by remember { mutableStateOf(false) }
     var aspect by remember { mutableFloatStateOf(1f) }
-    fun finish() { if (!over) { over = true; done(strokes.toList(), aspect) } }
+    val live = remember { ArrayList<Float>() }
+    // The stroke still under the finger when time runs out is on the sheet, so it goes to the critic too.
+    fun finish() { if (!over) { over = true; done(strokes + listOfNotNull(if (live.size >= 2) Stroke(ink, width, live.toFloatArray()) else null), aspect) } }
     LaunchedEffect(Unit) { while (left > 0) { delay(1000); left-- }; finish() }
     Screen(scroll = false, margin = 0.dp) {
         Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.Top) {
@@ -448,7 +450,7 @@ private fun Draw(g: Game, p: Int, done: (List<Stroke>, Float) -> Unit) {
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             val h = minOf(maxHeight, maxWidth * 2f)
             Frame(Modifier.width(maxWidth).height(h), thick = 3.dp) {
-                Pad(strokes, ink, width, Modifier.fillMaxSize().onSizeChanged { if (it.width > 0) aspect = it.height.toFloat() / it.width })
+                Pad(strokes, live, ink, width, Modifier.fillMaxSize().onSizeChanged { if (it.width > 0) aspect = it.height.toFloat() / it.width })
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -572,7 +574,8 @@ private fun End(s: AppState, g: Game, again: (() -> Unit)? = { s.page = Page.Pla
         Spacer(Modifier.height(8.dp))
         if (g.solo) {
             val pts = g.total(0); val max = g.rounds.size * MATCH_MAX
-            val best = s.store.bestSolo
+            // Read once: the effect below overwrites it, and a later recomposition (dark mode) would then deny the new best.
+            val best = remember { s.store.bestSolo }
             LaunchedEffect(Unit) { if (pts > best) s.store.bestSolo = pts }
             T(stringResource(R.string.score_of, pts, max), 54.sp, weight = 800)
             T(when {
