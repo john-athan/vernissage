@@ -75,7 +75,7 @@ jobs:
           # underneath has to stay exactly as Gradle wrote it. Without
           # --v1-signing-enabled false apksigner adds three META-INF entries and
           # moves everything after them; without --alignment-preserved true it
-          # re-aligns three more. minSdk is 36, so v1 signing buys nothing.
+          # re-aligns three more. minSdk is 33, so v1 signing buys nothing.
           "$apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias vernissage \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
             --v1-signing-enabled false --alignment-preserved true \

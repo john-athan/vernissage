@@ -6,7 +6,7 @@
 
 **Two people draw the same task, and an art critic who lives on the phone judges the pictures. No drawing leaves the device.**
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/dev.kaleve.vernissage)
+Download the APK from the [latest release](https://github.com/john-athan/vernissage/releases/latest). It is not on F-Droid yet.
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="240" alt="Drawing a snowman in the sauna against the clock">
