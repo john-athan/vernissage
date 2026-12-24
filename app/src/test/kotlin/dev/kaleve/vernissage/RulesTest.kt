@@ -95,6 +95,11 @@ class RulesTest {
         assertEquals(4, parseChoice("5. None of these", 4))
     }
 
+    @Test fun peerLinesAreBounded() {
+        assertEquals(listOf("ab", "", "cde"), "ab\n\ncde\nxy".reader().boundedLines(3).toList())
+        assertThrows(java.io.IOException::class.java) { "abcd\n".reader().boundedLines(3).toList() }
+    }
+
     @Test fun headlineFilters() {
         assertTrue(EN.usable("Second US judge blocks Trump's plan to build giant arch"))
         assertFalse(EN.usable("Three foreigners among eight killed in militant attack on Pakistan mine"))

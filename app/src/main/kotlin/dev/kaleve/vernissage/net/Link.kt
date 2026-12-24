@@ -5,6 +5,7 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.util.Log
 import androidx.compose.runtime.mutableStateListOf
+import dev.kaleve.vernissage.core.boundedLines
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -40,9 +41,8 @@ class Link(private val socket: Socket, scope: CoroutineScope) {
         socket.tcpNoDelay = true
         scope.launch(Dispatchers.IO) {
             try {
-                BufferedReader(InputStreamReader(socket.getInputStream(), Charsets.UTF_8)).useLines { lines ->
-                    for (l in lines) if (l.isNotBlank()) incoming.send(JSONObject(l))
-                }
+                val reader = BufferedReader(InputStreamReader(socket.getInputStream(), Charsets.UTF_8))
+                for (l in reader.boundedLines()) if (l.isNotBlank()) incoming.send(JSONObject(l))
             } catch (t: Throwable) { Log.i(TAG, "closed: $t") }
             incoming.close(); close()
         }
@@ -120,6 +120,10 @@ class Finder(ctx: Context) {
     fun close() { runCatching { nsd.stopServiceDiscovery(discovery) } }
 }
 
-suspend fun connect(to: Found, scope: CoroutineScope): Link = withContext(Dispatchers.IO) {
-    Link(Socket().apply { connect(InetSocketAddress(to.host, to.port), 6000) }, scope)
+suspend fun connect(to: Found, scope: CoroutineScope): Link {
+    val socket = Socket()
+    // Leaving the page cancels this while it connects; a socket left open would keep the host waiting on a phone that is gone.
+    try { withContext(Dispatchers.IO) { socket.connect(InetSocketAddress(to.host, to.port), 6000) } }
+    catch (t: Throwable) { socket.close(); throw t }
+    return Link(socket, scope)
 }
