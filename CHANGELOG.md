@@ -6,6 +6,16 @@ that F-Droid shows live in `fastlane/metadata/android/*/changelogs/`.
 
 ## [Unreleased]
 
+## [1.2] - 2026-12-24
+
+### Changed
+- Docs: drop the F-Droid badge, which led to a 404 since the merge request was closed unmerged; minSdk is 33
+- Close the critic's engine on its own thread, and stop a cancelled download from writing after a blocked read
+- Two phones: bound the length of a peer's line, and close the socket when joining is cancelled or fails
+- Fix Licences opening the model download without a model, the stroke under the finger vanishing at time-out, and the new-best line flipping on recomposition
+- Bump the github-actions group with 2 updates (#1)
+- Bump gradle-wrapper from 9.9.3 to 9.9.4 in the gradle group (#2)
+
 ## [1.1] - 2026-12-12
 
 ### Changed
