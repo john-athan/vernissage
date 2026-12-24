@@ -44,8 +44,9 @@ object ModelFile {
                 FileOutputStream(part, have > 0).use { out ->
                     val buf = ByteArray(1 shl 16); var last = 0L
                     while (true) {
-                        ensureActive()
                         val n = inp.read(buf); if (n < 0) break
+                        // After the read, which can block: a cancelled download must not append behind the next one's back.
+                        ensureActive()
                         out.write(buf, 0, n); have += n
                         if (have - last > 4_000_000) { last = have; progress(have) }
                     }

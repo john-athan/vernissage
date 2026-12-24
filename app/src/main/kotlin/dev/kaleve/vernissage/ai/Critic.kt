@@ -68,7 +68,11 @@ class Critic(private val model: File, private val cache: File) {
     /** A drawing task made from a headline, or null if the headline should not become one. */
     suspend fun task(lang: Lang, headline: String): String? = cleanTask(ask(null, lang.prompts.task(headline), 0.8))
 
-    fun close() { engine?.close(); engine = null }
+    /** Queued on the critic's thread: closing the engine under a running question would crash in native code. */
+    fun close() {
+        thread.executor.execute { engine?.close(); engine = null }
+        thread.close()
+    }
 
     companion object {
         private const val TAG = "Critic"
