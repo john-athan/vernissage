@@ -6,6 +6,8 @@ that F-Droid shows live in `fastlane/metadata/android/*/changelogs/`.
 
 ## [Unreleased]
 
+## [1.3] - 2026-12-26
+
 ### Security
 - Guava, which LiteRT-LM brings along, is raised to 33.7.2 (GHSA-xxph-c9ww-hj94)
 
