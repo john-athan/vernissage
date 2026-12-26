@@ -69,6 +69,11 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // The critic: Gemma 4 E2B through Google's on-device runtime. Gemini Nano is closed to apps on most phones.
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.1")
+    // LiteRT-LM asks for guava 33.5.0, which has GHSA-xxph-c9ww-hj94 (fixed in 33.7.2). This only raises the
+    // version of what LiteRT-LM already brings; drop it once LiteRT-LM asks for 33.7.2 or later itself.
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") { because("GHSA-xxph-c9ww-hj94") }
+    }
 
     // core/ is plain Kotlin: parsing and scoring run without a device
     testImplementation("junit:junit:4.13.2")
