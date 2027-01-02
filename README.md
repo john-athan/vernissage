@@ -39,7 +39,7 @@ The critic is not in the APK. On first start the app downloads `gemma-4-E2B-it-g
 - `core/` is plain Kotlin: the language data (archive, word-list filter, prompts), parsing the critic's answers, recognition and prize. Tested without a device.
 - `ai/` holds the critic (one engine, one thread, a fresh conversation per question), the model download and the news feed.
 - `net/` is the two-phone game: NsdManager to find the host, one TCP socket with a JSON object per line. The guest sends its strokes, the host sends the round's state whenever it changes, and the other drawing only once both are in.
-- LiteRT-LM pulls Google's Play asset delivery libraries through LiteRT; they are excluded in `app/build.gradle.kts` because the app downloads its model itself and F-Droid takes no proprietary Play libraries. The release APK carries no Play code.
+- The release APK carries no Play code: F-Droid takes no proprietary Play libraries, so `app/build.gradle.kts` excludes them, should LiteRT ask for Play asset delivery again as it did up to 2.4.
 - The critic cannot run on an Android emulator (the GPU model needs OpenCL); the UI can.
 - `./tools/validate.sh` runs every check. A release build is signed with the key in `~/.config/vernissage-android/`. The `staging` build type is the shrunk release able to show over the lock screen, for driving it over adb; it is never built for release.
 

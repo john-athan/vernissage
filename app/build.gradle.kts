@@ -51,9 +51,9 @@ android {
     buildFeatures { compose = true }
 }
 
-// F-Droid takes no proprietary Google libraries. LiteRT pulls Play asset delivery (and through it
-// WorkManager, Room and the Play services stubs) for model packs delivered by the Play Store; this app
-// downloads its model itself, so none of that is reachable.
+// F-Droid takes no proprietary Google libraries. LiteRT up to 2.4 pulled Play asset delivery (and through it
+// WorkManager and the Play services stubs) for model packs delivered by the Play Store. 2.5 no longer asks
+// for it; the exclusion stays so that a later update cannot put it into the APK unnoticed.
 configurations.configureEach {
     exclude(group = "com.google.android.play")
     exclude(group = "com.google.android.gms")
@@ -69,8 +69,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // The critic: Gemma 4 E2B through Google's on-device runtime. Gemini Nano is closed to apps on most phones.
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
-    // LiteRT-LM asks for guava 33.5.0, which has GHSA-xxph-c9ww-hj94 (fixed in 33.7.2). This only raises the
-    // version of what LiteRT-LM already brings; drop it once LiteRT-LM asks for 33.7.2 or later itself.
+    // LiteRT-LM's LiteRT asks for guava 33.5.0, which has GHSA-xxph-c9ww-hj94 (fixed in 33.7.2). This only
+    // raises the version of what is already brought; drop it once LiteRT asks for 33.7.2 or later itself.
     constraints {
         implementation("com.google.guava:guava:33.8.0-android") { because("GHSA-xxph-c9ww-hj94") }
     }

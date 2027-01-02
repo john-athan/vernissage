@@ -6,6 +6,10 @@ that F-Droid shows live in `fastlane/metadata/android/*/changelogs/`.
 
 ## [Unreleased]
 
+### Changed
+- The critic runs on LiteRT-LM 0.21.0 (LiteRT 2.5.0): less GPU memory, faster loading, and long answers no longer fail after ten minutes, as its release notes say
+- Guava 33.8.0
+
 ## [1.3] - 2026-12-26
 
 ### Security

@@ -12,11 +12,11 @@ GPL-3.0 in this direction (Apache-2.0 code may be combined into a GPL-3.0 work,
 not the reverse).
 
 The declared dependencies and everything they pull in, as resolved on the
-release runtime classpath (107 coordinates):
+release runtime classpath (104 coordinates, as `.github/osv.py` counts them):
 
 | Library | License | Copyright |
 | --- | --- | --- |
-| com.google.ai.edge.litertlm:litertlm-android and com.google.ai.edge.litert:litert, litert-api, litert-gpu (with the native libraries they ship: LiteRT, the OpenCL/GL accelerator, JNI glue) | Apache-2.0 | Copyright (c) Google LLC |
+| com.google.ai.edge.litertlm:litertlm-android and com.google.ai.edge.litert:litert-api, litert-gpu, litert-ynnpack (with the native libraries they ship: LiteRT, the OpenCL/GL accelerator, JNI glue) | Apache-2.0 | Copyright (c) Google LLC |
 | androidx.compose (ui, ui-graphics, foundation, animation, runtime) | Apache-2.0 | Copyright (c) The Android Open Source Project |
 | androidx.activity:activity-compose | Apache-2.0 | Copyright (c) The Android Open Source Project |
 | the AndroidX libraries those depend on (annotation, arch.core, collection, core, lifecycle, savedstate, navigationevent, window, graphics, startup, profileinstaller, tracing, versionedparcelable and others) | Apache-2.0 | Copyright (c) The Android Open Source Project |
@@ -28,14 +28,14 @@ release runtime classpath (107 coordinates):
 
 ### Proprietary Google libraries are excluded
 
-LiteRT declares `com.google.android.play:ai-delivery` (Play asset delivery) and
-through it `com.google.android.play:asset-delivery`, `core-common`,
+Up to 2.4, LiteRT declared `com.google.android.play:ai-delivery` (Play asset
+delivery) and through it `asset-delivery`, `core-common`,
 `com.google.android.gms:play-services-basement`, `play-services-tasks` and
-`androidx.work`. They only serve model packs delivered by the Play Store. This app
-downloads its model itself, so `app/build.gradle.kts` excludes the groups
-`com.google.android.play` and `com.google.android.gms` from every configuration.
-The release dex contains no reference to either. F-Droid takes no proprietary
-Play libraries, so this is a precondition of listing, not a nicety.
+`androidx.work`, all only for model packs delivered by the Play Store. LiteRT 2.5
+no longer does. `app/build.gradle.kts` still excludes the groups
+`com.google.android.play` and `com.google.android.gms` from every configuration,
+so that a later update cannot put them back unnoticed. F-Droid takes no
+proprietary Play libraries, so this is a precondition of listing, not a nicety.
 
 The LiteRT native libraries are prebuilt binaries from Maven (Google builds them
 from the Apache-2.0 sources of google-ai-edge/LiteRT and LiteRT-LM); the F-Droid
